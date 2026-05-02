@@ -6,6 +6,19 @@ AI Router automatically analyzes your prompt's complexity and picks the best fre
 
 ---
 
+## Installation
+
+> **Note:** This extension is not yet on the VS Code Marketplace. Install it manually using the `.vsix` file.
+
+1. Download the latest **`ai-router-x.x.x.vsix`** file from the [Releases](https://github.com/pirathap-dev/AI_Router/releases) page
+2. Open VS Code
+3. Press `Ctrl+Shift+P` → type **Install from VSIX** → select it
+4. Browse to and select the downloaded `.vsix` file
+5. VS Code will install and reload automatically
+6. You will see the **AI Router icon** appear in the Activity Bar on the left
+
+After installation, proceed to [Setup](#setup) to configure your free API keys.
+
 ## Features
 
 - 🔀 **Smart Routing** — Analyzes complexity (1–10) and picks the right model tier automatically
