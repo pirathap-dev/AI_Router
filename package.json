@@ -1,0 +1,141 @@
+{
+  "name": "ai-router",
+  "displayName": "AI Router",
+  "description": "Intelligently route prompts to the cheapest appropriate AI model to conserve free tokens",
+  "version": "0.1.0",
+  "publisher": "SSPirathap",
+  "engines": {
+    "vscode": "^1.84.0"
+  },
+  "categories": [
+    "AI",
+    "Machine Learning"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "ai-router",
+          "title": "AI Router",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "ai-router": [
+        {
+          "type": "webview",
+          "id": "ai-router-sidebar",
+          "name": "Token Dashboard"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "ai-router.routePrompt",
+        "title": "Route & Ask AI",
+        "category": "AI Router"
+      },
+      {
+        "command": "ai-router.showDashboard",
+        "title": "Show Token Dashboard",
+        "category": "AI Router"
+      },
+      {
+        "command": "ai-router.resetTokens",
+        "title": "Reset Token Counter",
+        "category": "AI Router"
+      },
+      {
+        "command": "ai-router.openSettings",
+        "title": "Configure API Keys",
+        "category": "AI Router"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "ai-router.routePrompt",
+          "group": "navigation",
+          "when": "editorHasSelection"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "AI Router",
+      "properties": {
+        "ai-router.anthropicApiKey": {
+          "type": "string",
+          "description": "Your Anthropic API key (optional)",
+          "markdownDescription": "Your Anthropic API key. Get it from [api.anthropic.com](https://api.anthropic.com)"
+        },
+        "ai-router.geminiApiKey": {
+          "type": "string",
+          "description": "Your Google Gemini API key (optional)",
+          "markdownDescription": "Your Google Gemini API key. Get it from [Google AI Studio](https://aistudio.google.com/app/apikey)"
+        },
+        "ai-router.githubApiKey": {
+          "type": "string",
+          "description": "Your GitHub Personal Access Token (optional)",
+          "markdownDescription": "Your GitHub token for accessing free GPT-4o. Get it from [github.com/settings/tokens](https://github.com/settings/tokens)"
+        },
+        "ai-router.groqApiKey": {
+          "type": "string",
+          "description": "Your Groq API key (optional)",
+          "markdownDescription": "Your Groq API key. Get it from [console.groq.com](https://console.groq.com/keys)"
+        },
+        "ai-router.openRouterApiKey": {
+          "type": "string",
+          "description": "Your OpenRouter API key (optional)",
+          "markdownDescription": "Your OpenRouter API key. Get it from [openrouter.ai](https://openrouter.ai/keys)"
+        },
+        "ai-router.costMode": {
+          "type": "string",
+          "enum": [
+            "budget",
+            "balanced",
+            "premium"
+          ],
+          "default": "balanced",
+          "description": "Budget: Always use cheapest model. Balanced: Trade cost vs quality. Premium: Prioritize quality."
+        },
+        "ai-router.maxTokens": {
+          "type": "number",
+          "default": 1024,
+          "description": "Maximum output tokens per request"
+        },
+        "ai-router.enableCaching": {
+          "type": "boolean",
+          "default": true,
+          "description": "Cache responses to avoid duplicate API calls"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "webpack",
+    "watch": "webpack --watch",
+    "package": "webpack --mode production --devtool hidden-source-map"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.24.0",
+    "@google/generative-ai": "^0.24.1",
+    "groq-sdk": "^0.5.0",
+    "openai": "^4.47.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.84.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "ts-loader": "^9.5.0",
+    "typescript": "^5.3.0",
+    "webpack": "^5.89.0",
+    "webpack-cli": "^5.1.0"
+  }
+}

@@ -1,0 +1,13 @@
+.git
+.gitignore
+.vscode
+.vscode-test
+out/tests
+src
+.gitattributes
+*.map
+tsconfig.json
+webpack.config.js
+node_modules
+keys.txt
+*.txt
